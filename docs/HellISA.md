@@ -1,12 +1,12 @@
 # Hell ISA
 
-This document describes the HellVM bytecode structure. The HellVM is a stack-based virtual mashine that is made on two stacks refered to as Data Stack and Return Stack.
+This document describes the HellVM byte-code structure. The HellVM is a stack-based virtual machine that is made on two stacks referred to as Data Stack and Return Stack.
 
 ## Basic structure
 
-Most instructions in the HellVM bytecode are one-byte (8 bits). However, an instruction may be followed by extension byte and/or 1, 2 or 4 bytes of immediate value.
+Most instructions in the HellVM byte-code are one-byte (8 bits). However, an instruction may be followed by extension byte and/or 1, 2 or 4 bytes of immediate value.
 There is (for now) one exceptional instruction that may be followed by immediate 8 bytes. There are also two prefixes EXT and RET, but the EXT prefix is not used for any
-encoding as for this version of bytecode. This means that the shortest bossible encoding is exacly 1 byte, when the longest is 11 bytes.
+encoding as for this version of byte-code. This means that the shortest possible encoding is exactly 1 byte, when the longest is 11 bytes.
 
 | PREFIX |  OPCODE  | E? |          DD?          |
 |--------|----------|----|-----------------------|
@@ -24,13 +24,13 @@ Also, in opcode, bits marked as 'O' means Operation Number and 'Z' makes the ope
 
 ## Opcode interpretation
 
-Exery fech moves the PC (Program Counter).
+Every fetch moves the PC (Program Counter).
 
 1. Fetch the first byte.
 2. If the byte is RET (0b00001111) fetch next byte, and set execution context of the following opcode to the Return Stack.
 3. If bit E (Extension bit) is set, fetch the next byte as EB (Extension Byte).
 4. If bits DD are non-zero, fetch immediate bytes or if DD=0b00 and instruction is PUSH or INS then fetch 8 immediate bytes.
-5. If bit Z (Conditional Zero) is set, pop the top of Data Stack, if the poped value is not zero then:
+5. If bit Z (Conditional Zero) is set, pop the top of Data Stack, if the popped value is not zero then:
    - if the instruction is NBRK go to 6.
    - reset execution context
    - abandon the execution
@@ -62,7 +62,7 @@ The immediate data along with stack data identified by EB are passed to the supe
 
 ### PUSH
 
-Pushses the immediate value onto stack.
+Pushes the immediate value onto stack.
 
 | Encoding       | Hella        | Notes |
 |----------------|--------------|-------|
@@ -166,7 +166,7 @@ Adds two values.
 
 ### SUB
 
-Substracts two values.
+Subtracts two values.
 
 | Encoding        | Hella       | Notes                                           |
 |-----------------|-------------|-------------------------------------------------|
@@ -188,7 +188,7 @@ Multiplies two values.
 
 ### DIV
 
-Divades two values. This instruction leaves both quotient and remainder. If it's needed the remainder is inserted after the quotient.
+Divides two values. This instruction leaves both quotient and remainder. If it's needed the remainder is inserted after the quotient.
 
 | Encoding        | Hella       | Notes                                           |
 |-----------------|-------------|-------------------------------------------------|
@@ -312,7 +312,7 @@ Performs an absolute addressed jump.
 
 ## The future
 
-1. When needed there may apear the third stack: Floating Stack, with the prefix FLT=0b00011111
+1. When needed there may appear the third stack: Floating Stack, with the prefix FLT=0b00011111
 2. There may be a few more instructions encoded with EXT=0b10000000 prefix
  - LSH, RSH - the left and right shift
  - GETPC - pushes the PC onto stack
